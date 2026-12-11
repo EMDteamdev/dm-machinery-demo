@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>DM Machinery | DM-Air, épandeurs et pompes à lisier fabriqués au Québec</title>
+<meta name="description" content="Le DM-Air décompacte le sol jusqu’à 12 po et incorpore le lisier en un passage. DM Machinery, fabricant d’épandeurs, de pompes à lisier et de transporteurs depuis 1978.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/m.css?v=13">
+<style>
+:root{
+  --fond:#f3ecdf;--creme-2:#e9dfcd;--terre:#27190f;--terre-2:#3a2616;--encre:#24170e;--sourd:#6b5a4a;--rouge:#dd032c;--rouge-vif:#f01a42;--or:#a78631;--or-texte:#8b6d1d;--or-clair:#e2bd6d;
+  --filet:rgba(36,23,14,.14);--filet-fort:rgba(36,23,14,.36);--som-fond:#fbf7ef;--champ:#fff;--som-rayon:28px;--gal-rayon:22px;--gal-h:380px;
+  --titre:"Unbounded",system-ui,sans-serif;--texte:"DM Sans",system-ui,sans-serif;--titre-g:700;
+}
+h1,h2,h3{font-family:var(--titre);font-weight:700;line-height:1.04;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,4.3vw,3.7rem)}
+.t{color:var(--rouge)}
+.intro{max-width:56ch;color:var(--sourd);font-size:1.12rem;margin-top:18px}
+section{position:relative;padding:clamp(64px,8vw,116px) 0;overflow-x:clip}
+.sombre{background:var(--terre);color:#f6efe2}
+.sombre .intro{color:rgba(246,239,226,.76)}.sombre .t{color:var(--or-clair)}
+.sombre::before{content:"";position:absolute;inset:0;background:radial-gradient(60vw 50vw at 85% 0%,rgba(255,236,200,.09),transparent 70%),url(assets/grain.png);pointer-events:none}
+section>.cadre{position:relative;z-index:1}
+
+/* En-tête flottant, logo au centre */
+.tete{position:fixed;inset:14px 0 auto;z-index:50}
+.tete .cadre{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:74px;gap:20px;padding:0 12px 0 26px;border-radius:999px;background:rgba(39,25,15,0);transition:background-color .35s,box-shadow .35s;color:#f6efe2}
+.tete.plein .cadre{background:#27190f;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.tete nav{display:flex;gap:clamp(12px,1.8vw,26px);font-weight:500}
+.tete nav a{text-decoration:none;padding:8px 0;opacity:.88;transition:opacity .2s,color .2s}
+.tete nav a:hover{opacity:1;color:var(--or-clair)}
+.tete .logo img{height:54px;width:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+.tete .droite{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap}
+.tete .btn{min-height:50px}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:50%;background:rgba(246,239,226,.14);align-items:center;justify-content:center}
+.burger i{display:block;width:18px;height:2px;background:#f6efe2;box-shadow:0 6px 0 #f6efe2,0 -6px 0 #f6efe2}
+.menu,.appel{display:none}
+@media (max-width:1060px){
+  .tete{inset:10px 0 auto}
+  .tete nav,.tete .tel,.tete .droite .btn{display:none}.burger{display:flex}
+  .tete .cadre{height:64px;padding:0 8px}.tete .logo img{height:44px}
+  .appel{display:flex;width:48px;height:48px;border-radius:50%;background:var(--rouge);align-items:center;justify-content:center}
+  .menu{position:fixed;inset:0;z-index:49;background:#27190f;color:#f6efe2;padding:104px 26px 26px;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .menu-ouvert .menu{opacity:1;visibility:visible}
+  .menu a{font-family:var(--titre);font-weight:700;font-size:1.5rem;text-decoration:none;padding:15px 0;border-bottom:1px solid rgba(246,239,226,.14)}
+  .menu .btn{margin-top:22px;font-family:var(--texte);font-size:1rem}
+  .menu-ouvert .tete .cadre{background:#27190f}
+}
+
+/* Premier écran : le sol */
+.hero{min-height:100svh;padding:0;display:grid;grid-template-rows:1fr auto;text-align:center;color:#f6efe2;overflow:hidden;background:var(--terre)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,25,15,.72),rgba(39,25,15,.38) 34%,rgba(39,25,15,.5) 62%,rgba(39,25,15,.94))}
+.hero-c{position:relative;z-index:2;align-self:center;padding:120px 0 24px}
+.hero h1{font-size:clamp(2.2rem,min(7vw,11.5svh),6rem);text-wrap:balance}
+.hero h1 span{display:block}.hero h1 .t{color:var(--or-clair)}
+.hero p{max-width:58ch;margin:22px auto 0;font-size:clamp(1rem,1.45vw,1.22rem);color:rgba(246,239,226,.9)}
+.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.hero .btn-2{color:#f6efe2;border-color:rgba(246,239,226,.5)}.hero .btn-2:hover{color:var(--or-clair);border-color:var(--or-clair)}
+.preuves{position:relative;z-index:2;margin-bottom:clamp(14px,3svh,34px)}
+.preuves ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.preuves li{padding:clamp(12px,2svh,20px) 20px;border-radius:22px;background:rgba(39,25,15,.78);border:1px solid rgba(226,189,109,.3);text-align:left;position:relative;overflow:hidden}
+.preuves li::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--rouge),var(--or-clair));transform:scaleX(0);transform-origin:left;animation:filet 1.3s .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes filet{to{transform:none}}
+.preuves b{display:block;font-family:var(--titre);font-weight:800;font-size:clamp(1.4rem,2.5vw,2.2rem);line-height:1.1;color:var(--or-clair);white-space:nowrap}
+.preuves li>span{font-size:.88rem;line-height:1.3;color:rgba(246,239,226,.82)}
+@media (max-width:860px){.hero-c{padding:92px 0 14px}.hero p{margin-top:12px}.hero p .long{display:none}.hero .actions{margin-top:16px;gap:8px}.preuves ul{grid-template-columns:1fr 1fr;gap:8px}.preuves li{padding:9px 13px;border-radius:16px}.preuves li>span{font-size:.8rem;display:block}.hero .actions .btn{flex:1 1 100%}}
+
+/* Récit du sol */
+.recit header{text-align:center;margin-bottom:clamp(36px,5vw,70px)}.recit .intro{margin-inline:auto}
+.recit .rang{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,5vw,80px);align-items:center;margin-bottom:clamp(36px,6vw,84px)}
+.recit .rang:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.recit .rang:nth-of-type(even) figure{order:2}
+.recit .rang:last-of-type{margin-bottom:0}
+.recit figure{border-radius:28px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 40px 70px -44px rgba(39,25,15,.8)}
+.recit figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.recit .rang.vu figure img{transform:none}
+.recit h3{font-size:clamp(1.3rem,2.4vw,2rem)}
+.recit .rang p{margin-top:12px;color:var(--sourd);max-width:44ch}
+.recit .mesure{display:inline-block;margin-bottom:14px;font-family:var(--titre);font-weight:800;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;color:var(--rouge)}
+.recit .fin{text-align:center;margin-top:clamp(36px,5vw,64px)}
+@media (max-width:820px){.recit .rang,.recit .rang:nth-of-type(even){grid-template-columns:1fr}.recit .rang:nth-of-type(even) figure{order:0}}
+
+/* Besoins : deux colonnes décalées, coins ronds */
+.besoins header{margin-bottom:clamp(30px,4vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+[data-besoins]{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.besoin{position:relative;border-radius:28px;overflow:hidden;min-height:470px;display:flex;align-items:flex-end;background:#000;isolation:isolate}
+.besoin:nth-child(even){transform:translateY(54px)}
+.besoin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.2s ease}
+.besoin:hover img{transform:scale(1.05)}
+.besoin::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(24,15,8,.95) 18%,rgba(24,15,8,.45) 52%,transparent 78%)}
+.besoin-txt{padding:26px;color:#f6efe2}
+.besoin h3{font-size:clamp(1.4rem,2.5vw,2.1rem)}
+.besoin p{margin-top:8px;color:rgba(246,239,226,.84);max-width:44ch}
+.besoin ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.besoin li a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(246,239,226,.14);border:1px solid rgba(246,239,226,.36);text-decoration:none;font-weight:500;font-size:.93rem;transition:background-color .2s,color .2s,border-color .2s}
+.besoin li a:hover{background:#f6efe2;color:var(--terre);border-color:#f6efe2}
+.besoin li span{transition:transform .2s}.besoin li a:hover span{transform:translateX(3px)}
+.besoins{padding-bottom:calc(clamp(64px,8vw,116px) + 54px)}
+@media (max-width:820px){.besoins header{grid-template-columns:1fr}[data-besoins]{grid-template-columns:1fr}.besoin:nth-child(even){transform:none}.besoin{min-height:420px}.besoins{padding-bottom:clamp(64px,8vw,116px)}}
+
+/* Châssis */
+.chassis header{text-align:center;margin-bottom:30px}.chassis .intro{margin-inline:auto}
+.bascule{display:flex;justify-content:center;margin-bottom:24px}
+.bascule div{display:inline-flex;padding:6px;border-radius:999px;background:rgba(246,239,226,.1);border:1px solid rgba(246,239,226,.22)}
+.bascule button{min-height:50px;padding:0 26px;border-radius:999px;border:0;background:transparent;font-weight:700;color:rgba(246,239,226,.7);transition:background-color .25s,color .25s}
+.bascule button[aria-pressed="true"]{background:var(--or-clair);color:var(--terre)}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.scene{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:#000}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.4s ease}
+[data-etat="epandeur"] .scene .v-epandeur,[data-etat="transporteur"] .scene .v-transporteur{opacity:1;transform:none}
+.legende>div{display:none}
+[data-etat="epandeur"] .l-epandeur,[data-etat="transporteur"] .l-transporteur{display:block;animation:entre .5s ease}
+.legende h3{font-size:clamp(1.3rem,2.3vw,1.9rem);margin-bottom:12px}
+.legende p{color:rgba(246,239,226,.82)}
+.legende ul{margin-top:18px;display:grid;gap:10px}
+.legende li{padding-left:22px;position:relative;color:rgba(246,239,226,.9)}
+.legende li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--or-clair)}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+
+/* Histoire */
+
+.photos-bande{padding-top:0}
+.photos-bande h2{text-align:center;margin-bottom:clamp(56px,5.5vw,76px);padding-inline:20px}
+
+/* Usagé, pièces */
+.aussi{background:var(--creme-2);padding-block:clamp(50px,6vw,84px)}
+.aussi .cadre{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.aussi a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:24px 22px 24px 28px;border-radius:28px;background:var(--fond);text-decoration:none;transition:background-color .3s,color .3s,transform .3s}
+.aussi a:hover{background:var(--terre);color:#f6efe2;transform:translateY(-4px)}
+.aussi b{font-family:var(--titre);font-weight:700;font-size:1.12rem;display:block;letter-spacing:-.02em}
+.aussi small{font-size:.95rem;color:var(--sourd);display:block;margin-top:6px;transition:color .3s}.aussi a:hover small{color:rgba(246,239,226,.76)}
+.aussi i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.aussi a:hover i{transform:rotate(-45deg)}
+@media (max-width:900px){.aussi .cadre{grid-template-columns:1fr}}
+
+/* Où nous trouver */
+.trouver .grille{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.trouver .plan{border-radius:28px;overflow:hidden;height:clamp(380px,56svh,540px);box-shadow:0 40px 70px -46px rgba(39,25,15,.8)}
+.trouver .sortie{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--terre);color:var(--or-clair);font-weight:700;font-size:.92rem;margin-bottom:16px}
+.trouver address{font-style:normal;margin:18px 0;color:#4a3a2c;font-size:1.08rem}
+.trouver .actions{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:860px){.trouver .grille{grid-template-columns:1fr}.trouver .plan{height:330px;order:2}}
+
+.demande header{text-align:center;margin-bottom:clamp(28px,4vw,50px)}.demande .intro{margin-inline:auto}
+.demande{--encre:#f6efe2;--sourd:#b8a894;--filet:rgba(246,239,226,.16);--filet-fort:rgba(246,239,226,.38);--som-fond:#321f12;--champ:#27190f;--or:#e2bd6d}
+.tuile{border-radius:20px}.som legend{font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.2}.tuile span{font-size:1rem}.som-recap-titre{font-size:1.05rem}
+
+footer{background:#1b110a;color:rgba(246,239,226,.66);padding:50px 0 30px;font-size:.95rem}
+footer .haut{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;padding-bottom:28px;border-bottom:1px solid rgba(246,239,226,.14)}
+footer img{height:70px;width:auto}
+footer .haut p{color:rgba(246,239,226,.86);max-width:48ch}
+footer .btn-2{color:#f6efe2;border-color:rgba(246,239,226,.4)}
+footer .bas{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;padding-top:20px}
+footer .bas span{display:flex;gap:22px;flex-wrap:wrap}
+@media (max-width:760px){footer .haut{grid-template-columns:1fr;gap:18px}}
+@media (max-width:380px){.hero .actions .btn{min-width:0;padding-inline:12px;font-size:.92rem}.preuves b{font-size:1.12rem}.hero h1{font-size:1.9rem}}
+/* Structure revue le 10 déc. : machines en haut, sections alignées */
+.besoins{padding-bottom:clamp(64px,8vw,116px)}
+.besoins header{display:block;text-align:center}.besoins .intro{margin-inline:auto}
+[data-besoins]{grid-template-columns:repeat(4,1fr);gap:14px}
+.besoin{min-height:clamp(480px,66svh,620px)}.besoin:nth-child(even){transform:none}
+.besoin-txt{padding:20px}.besoin h3{font-size:clamp(1.15rem,1.7vw,1.5rem)}.besoin p{font-size:.95rem}
+.besoin li a{padding:0 13px;font-size:.88rem}
+@media (max-width:1180px){[data-besoins]{grid-template-columns:1fr 1fr}.besoin{min-height:440px}}
+@media (max-width:640px){[data-besoins]{grid-template-columns:1fr}.besoin{min-height:400px}}
+.besoin::after{background:linear-gradient(to top,rgba(24,15,8,.97) 30%,rgba(24,15,8,.78) 58%,rgba(24,15,8,.2) 82%,transparent)}
+.recit{background:var(--creme-2)}
+.recit .rangs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,34px)}
+.recit .rangs .rang,.recit .rangs .rang:nth-of-type(even){display:block;margin:0}
+.recit .rangs figure,.recit .rangs .rang:nth-of-type(even) figure{aspect-ratio:4/3;margin-bottom:22px;order:0}
+.recit .mesure{font-size:clamp(1.7rem,2.8vw,2.5rem);margin-bottom:10px}
+.recit h3{font-size:clamp(1.1rem,1.5vw,1.35rem)}
+@media (max-width:860px){.recit .rangs{grid-template-columns:1fr;gap:38px}}
+/* Histoire : une année géante à la fois, sur film, fil du temps cliquable (10 déc.) */
+.histoire{background:#1b110a;color:#f6efe2;padding:clamp(72px,9vw,124px) 0;overflow:hidden}
+.histoire video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.histoire::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--terre),rgba(27,17,10,.46) 26%,rgba(27,17,10,.6) 72%,#1b110a),url(assets/grain.png);pointer-events:none}
+.histoire header{text-align:center}.histoire .intro{margin-inline:auto;color:rgba(246,239,226,.8)}.histoire .t{color:var(--or-clair)}
+.epoque{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;margin-top:clamp(18px,3vw,36px);text-align:center;touch-action:pan-y}
+.an-geant{font-family:var(--titre);font-weight:800;font-size:clamp(5.2rem,min(21vw,36svh),19rem);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#f6dea4 8%,#e2bd6d 46%,#a78631 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.fait-geant{font-size:clamp(1.12rem,2vw,1.6rem);line-height:1.32;max-width:32ch;min-height:4em;margin:14px auto 0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.fait-geant.sort{opacity:0;transform:translateY(16px)}
+.fl-h{width:60px;height:60px;border-radius:50%;border:1px solid rgba(246,239,226,.42);background:rgba(39,25,15,.62);color:#f6efe2;font-size:1.35rem;display:grid;place-items:center;transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.fl-h:hover{background:var(--or-clair);border-color:var(--or-clair);color:var(--terre)}
+.fl-h.prec:hover{transform:translateX(-4px)}.fl-h.suiv:hover{transform:translateX(4px)}
+.fl-h:active{transform:scale(.94)}
+.fl-h:focus-visible,.piste-h button:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+.rail-h{margin-top:clamp(22px,3.4vw,44px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail-h::-webkit-scrollbar{display:none}
+.piste-h{position:relative;display:flex;justify-content:space-between;min-width:780px;padding:34px 6px 0;cursor:pointer;user-select:none;-webkit-user-select:none}
+.piste-h::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:rgba(246,239,226,.2);transition:background-color .25s}
+.piste-h:hover::before{background:rgba(246,239,226,.32)}
+.piste-h .plein{position:absolute;left:0;top:12px;height:6px;border-radius:3px;pointer-events:none;width:var(--w,0px);background:linear-gradient(90deg,var(--rouge),var(--or-clair));transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.piste-h button{position:relative;min-width:48px;min-height:48px;padding:8px 4px;border:0;background:none;color:rgba(246,239,226,.62);font-family:var(--titre);font-weight:700;font-size:.92rem;transition:color .3s,transform .3s}
+.piste-h .plein::after{content:"";position:absolute;right:-9px;top:-6px;width:18px;height:18px;border-radius:50%;background:#f6efe2;border:3px solid var(--or-clair);box-sizing:border-box;transition:transform .2s}
+.piste-h:hover .plein::after,.piste-h.glisse .plein::after{transform:scale(1.25)}
+.piste-h.glisse .plein{transition:none}
+.piste-h button::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:8px;margin-left:-1px;background:currentColor}
+.piste-h button:hover{color:#f6efe2}
+.piste-h button[aria-current="true"]{color:var(--or-clair);transform:scale(1.28)}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:760px){
+  .epoque{grid-template-columns:1fr 1fr;gap:14px}
+  .epoque .centre{grid-column:1/-1;order:-1}
+  .fl-h{width:52px;height:52px}.fl-h.prec{justify-self:end}.fl-h.suiv{justify-self:start}
+  .fait-geant{min-height:5.3em}
+}
+@media (prefers-reduced-motion:reduce){.fait-geant,.piste-h .plein,.piste-h button{transition:none}}
+/* Fiche « En savoir plus » des quatre familles (10 déc.) */
+.besoin{cursor:pointer}
+.besoin .plus{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid rgba(246,239,226,.5);background:rgba(39,25,15,.72);color:#f6efe2;font-weight:700;font-size:.9rem;transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.besoin .plus i{font-style:normal;font-size:1.2rem;line-height:1;transition:transform .3s}
+.besoin:hover .plus{background:var(--or-clair);border-color:var(--or-clair);color:var(--terre);transform:translateY(-2px)}
+.besoin:hover .plus i{transform:rotate(90deg)}
+.besoin .plus:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+.fiche{width:min(1180px,calc(100vw - 32px));max-width:none;height:min(760px,calc(100dvh - 32px));max-height:none;padding:0;border:0;border-radius:28px;background:var(--fond);color:var(--encre);overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.7)}
+.fiche::backdrop{background:rgba(20,12,6,.78)}
+.fiche[open]{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);animation:fiche-entre .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fiche-entre{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.fiche-img{position:relative;background:#000;min-height:0}
+.fiche-img img{width:100%;height:100%;object-fit:cover;animation:fiche-zoom 9s ease-out both}
+@keyframes fiche-zoom{from{transform:scale(1.1)}to{transform:none}}
+.fiche-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,15,8,.8),transparent 46%)}
+.fiche-img h2{position:absolute;left:28px;right:28px;bottom:26px;z-index:1;color:#f6efe2;font-size:clamp(1.7rem,3.2vw,2.8rem)}
+.fiche-txt{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:clamp(22px,3vw,40px);padding-top:clamp(60px,5vw,68px);min-height:0}
+.fiche-txt>p{font-size:1.12rem;color:#4a3a2c;max-width:52ch}
+.fiche-txt ul{margin-top:22px}
+.fiche-txt li{padding:18px 0;border-top:1px solid var(--filet);display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center}
+.fiche-txt li h3{font-size:1.08rem;letter-spacing:-.02em}
+.fiche-txt li p{grid-column:1;color:var(--sourd);font-size:.98rem;max-width:50ch}
+.fiche-txt li button{grid-column:2;grid-row:1/3;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--filet-fort);background:transparent;font-weight:700;font-size:.92rem;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.fiche-txt li button:hover{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.fiche-bas{margin-top:8px;padding-top:20px;border-top:1px solid var(--filet);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.fiche-bas span{color:var(--sourd);font-size:.96rem}
+.fiche-ferme{position:absolute;right:16px;top:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--terre);color:#f6efe2;font-size:1.3rem;display:grid;place-items:center;transition:background-color .2s,transform .2s}
+.fiche-ferme:hover{background:var(--rouge);transform:rotate(90deg)}
+@media (max-width:820px){
+  .fiche{width:100vw;height:100dvh;border-radius:0}
+  .fiche[open]{grid-template-columns:1fr;grid-template-rows:minmax(170px,30dvh) minmax(0,1fr)}
+  .fiche-txt{padding-top:22px}
+  .fiche-txt li{grid-template-columns:1fr}.fiche-txt li button{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.fiche[open],.fiche-img img{animation:none}}
+</style>
+</head>
+<body>
+<header class="tete" data-tete>
+  <div class="cadre">
+    <nav aria-label="Navigation principale">
+      <a href="#besoins">Machines</a><a href="#dmair">DM-Air</a><a href="#histoire">Entreprise</a><a href="#aussi">Usagé et pièces</a>
+    </nav>
+    <button class="burger" data-burger aria-label="Ouvrir le menu" aria-expanded="false"><i></i></button>
+    <a class="logo" href="#" aria-label="DM Machinery, accueil"><img src="assets/logo-dm.png" alt="DM Machinery" width="374" height="245"></a>
+    <div class="droite">
+      <a class="tel" href="tel:18887982922">1 888 798-2922</a>
+      <a class="btn btn-1" href="#soumission">Demander un prix</a>
+      <a class="appel" href="tel:18887982922" aria-label="Appeler DM Machinery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="menu">
+  <a href="#besoins">Machines</a><a href="#dmair">DM-Air</a><a href="#histoire">Entreprise</a><a href="#aussi">Usagé et pièces</a><a href="#trouver">Nous trouver</a>
+  <a class="btn btn-1" href="#soumission">Demander un prix</a>
+</div>
+
+<main>
+<section class="hero">
+  <video data-film="sol" poster="assets/video/sol-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-c cadre">
+    <h1><span>Laissez respirer</span><span class="t">vos sols.</span></h1>
+    <p>Le DM-Air décompacte jusqu’à 12 po et incorpore le lisier dans le même passage.<span class="long"> Une invention de DM Machinery, fabricant d’épandeurs et de pompes à lisier à Saint-Simon-de-Bagot depuis 1978.</span></p>
+    <div class="actions">
+      <a class="btn btn-1" href="#soumission" data-besoin="sol" data-produit="DM-Air">Demander une démonstration <span class="fl" aria-hidden="true">→</span></a>
+      <a class="btn btn-2" href="#besoins">Voir toutes les machines</a>
+    </div>
+  </div>
+  <div class="preuves cadre">
+    <ul>
+      <li><b><span data-compte="12">12</span> po</b><span>de décompaction avec le DM-Air</span></li>
+      <li><b><span data-compte="1">1</span> passage</b><span>pour aérer et incorporer le lisier</span></li>
+      <li><b data-compte="1978" data-de="1940">1978</b><span>fabricant québécois depuis</span></li>
+      <li><b><span data-compte="3">3</span> brevets</b><span>pompe, six roues, incorporateur</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="besoins" id="besoins">
+  <div class="cadre">
+    <header class="rev">
+      <h2>Quel travail avez-vous <span class="t">à faire?</span></h2><p class="intro">DM fabrique toute la chaîne du lisier, de la fosse au champ, et de quoi transporter vos récoltes. Touchez une machine pour demander son prix.</p>
+    </header>
+    <div data-besoins class="rev"></div>
+  </div>
+</section>
+
+<section class="photos-bande">
+  <h2 class="rev">Dans les champs <span class="t">du Québec.</span></h2>
+  <div data-galerie></div>
+</section>
+
+<section class="recit" id="dmair">
+  <div class="cadre">
+    <header class="rev">
+      <h2>Que change le DM-Air <span class="t">dans un champ?</span></h2>
+      <p class="intro">Le travail horizontal lisse le sol et crée une semelle. Le DM-Air le travaille à la verticale, du printemps jusqu’à la fin de l’automne.</p>
+    </header>
+    <div class="rangs">
+    <div class="rang rev">
+      <figure><img src="assets/img/dmair-champ-mais.jpg" alt="DM-Air au travail dans un retour de maïs" loading="lazy"></figure>
+      <div><span class="mesure">12 po</span><h3>Il casse la semelle de labour.</h3><p>Les disques étoiles tournent et fracturent le sol en profondeur, sans le lisser. L’angle des disques s’ajuste : droits pour aérer une prairie, en angle pour mélanger la terre.</p></div>
+    </div>
+    <div class="rang rev" style="--d:.1s">
+      <figure><img src="assets/img/sol-fracture-main.jpg" alt="Motte de terre fracturée après le passage du DM-Air" loading="lazy"></figure>
+      <div><span class="mesure">L’eau descend</span><h3>Le sol s’égoutte et retient mieux.</h3><p>Un sol fracturé laisse passer l’eau, l’air et les racines. Les vers de terre retrouvent leurs galeries, et la matière organique suit.</p></div>
+    </div>
+    <div class="rang rev" style="--d:.2s">
+      <figure><img src="assets/img/dmair-jcb-chaume.jpg" alt="DM-Air derrière un tracteur dans le chaume" loading="lazy"></figure>
+      <div><span class="mesure">1 passage</span><h3>Le lisier va dans le sol.</h3><p>Liquide ou semi-liquide, le lisier s’incorpore pendant le travail du sol. Moins de pertes d’azote, moins d’odeurs, moins d’érosion.</p></div>
+    </div>
+    </div>
+    <div class="fin rev"><a class="btn btn-1" href="#soumission" data-besoin="sol" data-produit="DM-Air">Voir le DM-Air dans votre sol</a></div>
+  </div>
+</section>
+
+<section class="chassis sombre" id="chassis">
+  <div class="cadre" data-bascule data-etat="epandeur">
+    <header class="rev">
+      <h2>Un châssis, <span class="t">deux saisons.</span></h2>
+      <p class="intro">Le réservoir DM est indépendant de la remorque. Quand l’épandage est fini, la boîte de transport prend sa place.</p>
+    </header>
+    <div class="bascule"><div role="group" aria-label="Choisir l’usage du châssis">
+      <button type="button" data-vue="epandeur" aria-pressed="true">Épandeur</button>
+      <button type="button" data-vue="transporteur" aria-pressed="false">Transporteur</button>
+    </div></div>
+    <div class="duo rev">
+      <div class="scene">
+        <img class="v-epandeur" src="assets/img/epandeur-alumina-6200.jpg" alt="Épandeur DM Alumina 6200" style="object-position:60% 50%" loading="lazy">
+        <img class="v-transporteur" src="assets/img/transporteur-galva-ciel.jpg" alt="Transporteur DM Galva" loading="lazy">
+      </div>
+      <div class="legende">
+        <div class="l-epandeur"><h3>Au printemps, il épand.</h3><p>Réservoir boulonné, en acier galvanisé ou en aluminium.</p><ul><li>Un panneau abîmé se remplace seul</li><li>Turbine avant en bain d’huile</li><li>Réservoirs garantis 20 ans</li></ul></div>
+        <div class="l-transporteur"><h3>Aux récoltes, il transporte.</h3><p>Grain, foin, terre ou neige, avec peu de compaction.</p><ul><li>Porte arrière hydraulique étanche</li><li>Trappe manuelle pour le grain</li><li>Détachement rapide en option</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="histoire" id="histoire">
+  <video data-film="aube" poster="assets/video/aube-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="cadre">
+    <header class="rev">
+      <h2>Qui fabrique <span class="t">ces machines?</span></h2>
+      <p class="intro">Marcel Dépault, fondateur et inventeur, et une équipe qui conçoit, soude et assemble à Saint-Simon-de-Bagot. Remontez le fil, une invention à la fois.</p>
+    </header>
+    <div class="epoque rev" data-epoque>
+      <button type="button" class="fl-h prec" aria-label="Année précédente"><span aria-hidden="true">←</span></button>
+      <div class="centre" aria-live="polite">
+        <div class="an-geant">1978</div>
+        <p class="fait-geant"></p>
+      </div>
+      <button type="button" class="fl-h suiv" aria-label="Année suivante"><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="rail-h"><div class="piste-h" role="group" aria-label="Choisir une année"><i class="plein"></i></div></div>
+    <ol data-histoire class="lecteur"></ol>
+  </div>
+</section>
+
+<section class="aussi" id="aussi">
+  <div class="cadre">
+    <a href="#"><span><b>Machinerie usagée</b><small>Épandeurs, pompes et remorques en inventaire.</small></span><i aria-hidden="true">→</i></a>
+    <a href="#"><span><b>Pièces et manuels</b><small>Livres de pièces et manuels à télécharger.</small></span><i aria-hidden="true">→</i></a>
+    <a href="#soumission" data-besoin="pomper" data-produit="Pompe lagune"><span><b>Pompes à lisier</b><small>Formation offerte à l’achat de la pompe lagune.</small></span><i aria-hidden="true">→</i></a>
+  </div>
+</section>
+
+<section class="trouver" id="trouver">
+  <div class="cadre grille">
+    <div class="plan rev"><div data-carte="clair"></div></div>
+    <div class="rev" style="--d:.1s">
+      <span class="sortie">Sortie 145 de l’autoroute 20</span>
+      <h2>Où nous <span class="t">trouver?</span></h2>
+      <address>1875, rang Saint-Édouard<br>Saint-Simon-de-Bagot (Québec) J0H 1Y0<br><a href="mailto:info@dmmachinery.ca">info@dmmachinery.ca</a></address>
+      <div class="actions">
+        <a class="btn btn-1" href="https://www.google.com/maps/dir/?api=1&destination=45.6903054,-72.8080313" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-2" href="tel:18887982922">1 888 798-2922</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demande sombre" id="soumission">
+  <div class="cadre">
+    <header class="rev">
+      <h2>Votre prix <span class="t">en trois questions.</span></h2>
+      <p class="intro">Dites-nous le travail à faire. Quelqu’un de DM vous rappelle avec un prix et les options qui vous conviennent.</p>
+    </header>
+    <div data-soumission></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cadre">
+    <div class="haut">
+      <img src="assets/logo-dm.png" alt="DM Machinery" width="374" height="245">
+      <p>DM Machinery inc. Fabricant d’équipements agricoles depuis 1978. 1875, rang Saint-Édouard, Saint-Simon-de-Bagot (Québec) J0H 1Y0.</p>
+      <a class="btn btn-2" href="tel:18887982922">1 888 798-2922</a>
+    </div>
+    <div class="bas"><span>© 2026 DM Machinery inc.</span><span><a href="#">Politique de confidentialité</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">English</a></span></div>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/m.js?v=8"></script>
+<script>
+/* Histoire : année géante, fil du temps cliquable, défilement seul jusqu'au premier geste. */
+(() => {
+  const sc = document.querySelector('[data-epoque]'); if (!sc) return;
+  const J = [...document.querySelectorAll('.histoire [data-histoire] .jalon')].map((li) => [parseInt(li.querySelector('.an').textContent, 10), li.querySelector('.fait').textContent]);
+  if (!J.length) return;
+  const an = sc.querySelector('.an-geant'), fait = sc.querySelector('.fait-geant'), piste = document.querySelector('.piste-h'), rail = piste.parentElement, plein = piste.querySelector('.plein');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bts = J.map(([a], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; b.addEventListener('click', () => va(i, true)); piste.append(b); return b; });
+  let cur = -1, raf = 0, auto = 0, montre = J[0][0], sortie = 0;
+  const stop = () => { clearInterval(auto); auto = -1; };
+  function va(i, geste) {
+    i = (i + J.length) % J.length; if (geste) stop(); if (i === cur) return;
+    const de = montre, a = J[i][0], t0 = performance.now(), dur = calme ? 0 : 650; cur = i;
+    cancelAnimationFrame(raf);
+    const pas = (t) => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3); montre = Math.round(de + (a - de) * e); an.textContent = montre; if (k < 1) raf = requestAnimationFrame(pas); };
+    raf = requestAnimationFrame(pas);
+    clearTimeout(sortie); fait.classList.add('sort');
+    sortie = setTimeout(() => { fait.textContent = J[i][1]; fait.classList.remove('sort'); }, calme ? 0 : 260);
+    bts.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    const b = bts[i]; plein.style.setProperty('--w', (b.offsetLeft + b.offsetWidth / 2) + 'px');
+    rail.scrollTo({ left: b.offsetLeft - rail.clientWidth / 2 + b.offsetWidth / 2, behavior: calme ? 'auto' : 'smooth' });
+  }
+  sc.querySelector('.prec').addEventListener('click', () => va(cur - 1, true));
+  sc.querySelector('.suiv').addEventListener('click', () => va(cur + 1, true));
+  sc.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') va(cur - 1, true); if (e.key === 'ArrowRight') va(cur + 1, true); });
+  let x0 = null;
+  sc.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  sc.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 44) va(cur + (dx < 0 ? 1 : -1), true); }, { passive: true });
+  /* Barre cliquable : un clic n'importe où mène à l'année la plus proche; à la souris, on peut aussi la faire glisser. */
+  const proche = (x) => { let m = 0, d = 1e9; bts.forEach((b, k) => { const r = b.getBoundingClientRect(), e = Math.abs(r.left + r.width / 2 - x); if (e < d) { d = e; m = k; } }); return m; };
+  let tire = false;
+  piste.addEventListener('click', (e) => { if (!e.target.closest('button')) va(proche(e.clientX), true); });
+  piste.addEventListener('pointerdown', (e) => { stop(); if (e.pointerType !== 'mouse') return; tire = true; piste.classList.add('glisse'); piste.setPointerCapture(e.pointerId); va(proche(e.clientX), true); });
+  piste.addEventListener('pointermove', (e) => { if (tire) va(proche(e.clientX), true); });
+  const lache = () => { tire = false; piste.classList.remove('glisse'); };
+  piste.addEventListener('pointerup', lache); piste.addEventListener('pointercancel', lache);
+  fait.textContent = J[0][1]; va(0);
+  addEventListener('resize', () => { const b = bts[cur]; plein.style.setProperty('--w', (b.offsetLeft + b.offsetWidth / 2) + 'px'); });
+  new IntersectionObserver(([e]) => {
+    if (auto === -1 || calme) return;
+    clearInterval(auto); auto = 0;
+    if (e.isIntersecting) auto = setInterval(() => va(cur + 1), 3800);
+  }, { threshold: .45 }).observe(sc);
+})();
+</script>
+<script>
+/* Fiche « En savoir plus » : un clic sur l'image d'une famille ouvre ses machines en détail (textes tirés de l'ancien site). */
+(() => {
+  const F = {
+    epandre: ['Un réservoir boulonné, posé sur le châssis DM. Si un panneau est abîmé, on le remplace sans changer le réservoir. La turbine avant, en bain d’huile, s’adapte à une prise de force de 540 ou de 1 000 tours.', {
+      'Épandeur Galva': 'Réservoir en acier galvanisé boulonné, conçu pour résister longtemps à l’abrasion du fumier.',
+      'Épandeur Alumina': 'Réservoir en aluminium boulonné, pensé pour alléger l’épandeur : moins de carburant, moins de compaction.',
+      'Rampe d’épandage basse': 'Largeur d’épandage de 35 pi, simple à nettoyer, déclenchement sécuritaire. Débit réglé à la main ou par hydraulique, depuis le tracteur.',
+      'Réservoir sur camion': 'DM installe ses réservoirs boulonnés sur votre camion, en plusieurs grandeurs, avec un bras de chargement en aluminium.' }],
+    pomper: ['Des pompes pour brasser une fosse ou une lagune, puis charger l’épandeur. Deux vis de brassage brevetées amènent le fumier et les solides vers la pompe, où un couteau les déchiquette.', {
+      'Pompe lagune': 'Pour tracteurs de 130 à 300 HP, en longueurs de 32 à 52 pi, sur deux ou quatre roues. Une formation est offerte à l’achat.',
+      'Pompe 3 points': 'Légère et pivotante, pour le brassage et le chargement du fumier liquide et semi-liquide.',
+      'Pompe de transfert': 'Entraînée par un moteur électrique, entièrement galvanisée, en longueurs de 6 à 12 pi. La turbine de 8 po pompe jusqu’à 800 gallons à la minute.',
+      'Pompe verticale': 'Montée sur un chariot qui se déplace et pivote, pour travailler dans les endroits restreints.' }],
+    sol: ['Des disques étoiles qui tournent et fracturent le sol, pour que l’eau, l’air et le fumier y pénètrent. L’angle des disques s’ajuste : droits pour aérer une prairie, en angle pour mélanger la terre.', {
+      'DM-Air': 'Décompacte jusqu’à 12 po et incorpore le lisier dans le même passage. Chaque unité a sa suspension hydraulique et suit le terrain.',
+      'DM-Air HD': 'Appelez-nous pour connaître les particularités de ce modèle.',
+      'Incorporateur': 'Incorpore les fumiers liquides et semi-liquides pendant le travail du sol : moins de pertes d’azote, d’odeurs et d’érosion.',
+      'Picotteuse': 'Roues à dents de 10 po, espacées de 15 po, pour travailler entre les rangs de maïs, dans le foin ou à l’automne, tout en épandant le lisier.' }],
+    transporter: ['Quand l’épandage est fini, le châssis DM reçoit une boîte de transport. Direction mécanique autonome, suspension hydraulique avec 12 po de débattement.', {
+      'Transporteur à grains': 'Boîte de transport pour le grain, le foin, la terre ou la neige, avec porte arrière hydraulique et trappe à grain.',
+      'Remorque-châssis': 'Le châssis DM seul, pour tous vos travaux. Freins à pistons doubles offerts, sur le nombre d’essieux voulu.',
+      'Attache à boule': 'Une boule et un récepteur trempé : l’attelage au tracteur est plus rapide, le roulement plus doux, et la barre de tire ne s’use plus.' }],
+  };
+  const d = document.createElement('dialog'); d.className = 'fiche'; d.setAttribute('aria-labelledby', 'fiche-titre');
+  d.innerHTML = '<button type="button" class="fiche-ferme" aria-label="Fermer"><span aria-hidden="true">×</span></button><div class="fiche-img"><img alt=""><h2 id="fiche-titre"></h2></div><div class="fiche-txt"><p></p><ul></ul><div class="fiche-bas"><span>Une question sur une machine?</span><a class="btn btn-1" href="tel:18887982922">1 888 798-2922</a></div></div>';
+  document.body.append(d);
+  const ferme = () => { d.close(); document.documentElement.style.overflow = ''; };
+  d.querySelector('.fiche-ferme').addEventListener('click', ferme);
+  d.addEventListener('click', (e) => { if (e.target === d) ferme(); });
+  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  document.querySelectorAll('.besoin').forEach((carte) => {
+    const id = carte.dataset.id, f = F[id]; if (!f) return;
+    const nom = carte.querySelector('h3').textContent, img = carte.querySelector('img');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'plus'; b.innerHTML = '<i aria-hidden="true">+</i>En savoir plus'; b.setAttribute('aria-label', 'En savoir plus : ' + nom);
+    carte.prepend(b);
+    const ouvre = () => {
+      const im = d.querySelector('.fiche-img img'); im.src = img.src; im.alt = img.alt; im.style.objectPosition = img.style.objectPosition;
+      d.querySelector('h2').textContent = nom; d.querySelector('.fiche-txt>p').textContent = f[0];
+      const ul = d.querySelector('ul'); ul.textContent = '';
+      Object.entries(f[1]).forEach(([p, t]) => {
+        const li = document.createElement('li'), h = document.createElement('h3'), pp = document.createElement('p'), bt = document.createElement('button');
+        h.textContent = p; pp.textContent = t; bt.type = 'button'; bt.textContent = 'Demander le prix';
+        bt.addEventListener('click', () => { ferme(); const a = [...carte.querySelectorAll('a[data-produit]')].find((x) => x.dataset.produit === p); if (a) a.click(); });
+        li.append(h, pp, bt); ul.append(li);
+      });
+      d.querySelector('.fiche-txt').scrollTop = 0; document.documentElement.style.overflow = 'hidden'; d.showModal();
+    };
+    carte.addEventListener('click', (e) => { if (!e.target.closest('a')) ouvre(); });
+  });
+})();
+</script>
+</body>
+</html>
