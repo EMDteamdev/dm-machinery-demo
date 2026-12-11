@@ -1,7 +1,7 @@
 /* Maquettes D.M. Machinery — comportements communs aux directions A, B et C.
    Les données viennent de l'ancien site dmmachinery.ca et de la page Facebook du client. */
 (() => {
-  const IMG = '../assets/img/';
+  const IMG = 'assets/img/';
   const BESOINS = [
     { id: 'epandre', nom: 'Épandre', phrase: 'Épandeurs Galva et Alumina, rampe basse de 35 pi, réservoirs montés sur camion.', img: 'epandeur-alumina-6200.jpg', pos: '38% 50%', alt: 'Épandeur DM Alumina 6200 à quatre essieux', produits: ['Épandeur Galva', 'Épandeur Alumina', 'Rampe d’épandage basse', 'Réservoir sur camion'] },
     { id: 'pomper', nom: 'Brasser et pomper', phrase: 'Pompes à lisier pour fosses et lagunes, du brassage jusqu’au chargement.', img: 'pompe-lagune-jet.jpg', pos: '58% 50%', alt: 'Pompe lagune DM qui brasse une fosse', produits: ['Pompe lagune', 'Pompe 3 points', 'Pompe de transfert', 'Pompe verticale'] },
@@ -179,7 +179,7 @@
   /* Vidéos : un seul fichier par écran, plus léger sur téléphone */
   $$('video[data-film]').forEach((v) => {
     const mobile = matchMedia('(max-width: 760px)').matches;
-    v.src = `../assets/video/${v.dataset.film}-${mobile ? '720' : '1440'}.mp4`;
+    v.src = `assets/video/${v.dataset.film}-${mobile ? '720' : '1440'}.mp4`;
     v.muted = true; v.playsInline = true;
     if (!reduit) { const jouer = () => v.play().catch(() => {}); jouer(); addEventListener('touchstart', jouer, { once: true, passive: true }); }
   });
@@ -198,6 +198,6 @@
     const m = L.map(carte, { scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches, zoomControl: true }).setView(pos, 11);
     carte.classList.add('carte-' + carte.dataset.carte);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© les contributeurs d’OpenStreetMap', maxZoom: 18 }).addTo(m);
-    L.marker(pos, { icon: L.divIcon({ className: 'repere', html: '<img src="../assets/logo-dm.png" alt="DM Machinery" width="76" height="50" style="width:76px;height:50px;max-width:none">', iconSize: [76, 50], iconAnchor: [38, 50] }) }).addTo(m);
+    L.marker(pos, { icon: L.divIcon({ className: 'repere', html: '<img src="assets/logo-dm.png" alt="DM Machinery" width="76" height="50" style="width:76px;height:50px;max-width:none">', iconSize: [76, 50], iconAnchor: [38, 50] }) }).addTo(m);
   }
 })();
